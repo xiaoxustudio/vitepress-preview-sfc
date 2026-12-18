@@ -46,7 +46,7 @@
 	],
 	"author": "xuran",
 	"license": "MIT",
-	"packageManager": "pnpm@10.14.0",
+	"packageManager": "pnpm@12.29.0",
 	"dependencies": {
 		"@vitepress-preview-sfc/components": "workspace:./packages/components",
 		"@vitepress-preview-sfc/core": "workspace:./packages/core"
@@ -65,8 +65,8 @@
 		"prettier": "^3.6.2",
 		"sass-embedded": "^1.100.0",
 		"tsdown": "^0.22.3",
-		"typescript": "^5.8.3",
 		"twoslash": "^0.3.4",
+		"typescript": "^5.8.3",
 		"vite": "^8.0.0",
 		"vitepress": "^1.6.4",
 		"vitest": "^4.1.0",
