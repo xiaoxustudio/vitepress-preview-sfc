@@ -2,7 +2,6 @@ import { defineConfig } from "vitepress";
 import VueJsx from "@vitejs/plugin-vue-jsx";
 import previewSfcCore from "@vitepress-preview-sfc/core";
 import path from "path";
-import type { PluginOption } from "vite";
 import Shiki from "@shikijs/markdown-it";
 import { transformerTwoslash } from "@shikijs/vitepress-twoslash";
 
@@ -72,7 +71,7 @@ export default defineConfig({
 		}
 	},
 	vite: {
-		/* @TODO Vite8 和 当前的VitePress 类型不兼容 */
+		/* @TODO Vite8 和 当前的 VitePress 类型不兼容 */
 		plugins: [VueJsx()] as any,
 		css: {
 			preprocessorOptions: {
