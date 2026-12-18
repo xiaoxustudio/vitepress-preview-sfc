@@ -32,9 +32,61 @@ export interface SFCPrototype {
 	refName?: string;
 }
 
-import type MarkdownIt from "markdown-it";
-import type { Options } from "markdown-it";
-import type Renderer from "markdown-it/lib/renderer.mjs";
-import type Token from "markdown-it/lib/token.mjs";
-import type StateBlock from "markdown-it/lib/rules_block/state_block.mjs";
-export type { MarkdownIt, Token, Options, Renderer, StateBlock };
+export interface Options {
+	highlight?: ((str: string, lang: string, attrs: string) => string) | null;
+}
+
+export interface Token {
+	type: string;
+	tag: string;
+	attrs: [string, string][] | null;
+	map: [number, number] | null;
+	nesting: number;
+	level: number;
+	children: Token[] | null;
+	content: string;
+	markup: string;
+	info: string;
+	meta: any;
+	block: boolean;
+	hidden: boolean;
+}
+
+export interface Renderer {
+	rules: Record<string, any>;
+}
+
+export interface StateBlock {
+	src: string;
+	bMarks: number[];
+	eMarks: number[];
+	tShift: number[];
+	sCount: number[];
+	blkIndent: number;
+	line: number;
+	tokens: Token[];
+	getLines(
+		begin: number,
+		end: number,
+		indent: number,
+		keepLastLF: boolean
+	): string;
+}
+
+/**
+ * Minimal structural MarkdownIt surface used by the plugin.
+ *
+ * Keeping this structural instead of re-exporting markdown-it's full
+ * MarkdownIt type keeps the plugin compatible with different bundled
+ * markdown-it type versions (e.g. VitePress's own declarations).
+ */
+export interface MarkdownIt {
+	renderer: Renderer;
+	block: {
+		ruler: {
+			before: (...args: any[]) => any;
+		};
+	};
+	options: Options;
+	renderInline(src: string, env?: any): string;
+}

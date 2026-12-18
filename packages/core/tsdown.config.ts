@@ -7,6 +7,7 @@ export default defineConfig({
 	dts: true,
 	clean: true,
 	deps: {
-		neverBundle: ["vue"]
+		neverBundle: ["vue"],
+		onlyBundle: false
 	}
 });

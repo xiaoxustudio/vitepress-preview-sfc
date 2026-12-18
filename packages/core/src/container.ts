@@ -1,4 +1,5 @@
 import type { MarkdownIt, StateBlock, Token } from "./types";
+import { escapeAttr } from "./utils";
 
 export default function registerContainer(
 	md: MarkdownIt,
@@ -93,8 +94,6 @@ export default function registerContainer(
 		// 处理容器组件
 		const attrs: Record<string, string>[] =
 			transformAttributes(contentLines);
-		const escapeAttr = (v: string) =>
-			v.replace(/"/g, "&quot;").replace(/[&<>]/g, "");
 		const attrText = attrs
 			.map((attr) =>
 				Object.entries(attr)

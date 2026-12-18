@@ -1,7 +1,7 @@
 <template>
 	<div class="tooltip-container" ref="triggerRef">
 		<div
-			v-if="$props.content"
+			v-if="$props.content || $slots.content"
 			@mouseenter="showTooltip"
 			@mouseleave="() => hideTooltip(true)"
 		>
@@ -159,16 +159,16 @@
 
 			// 处理滚动事件
 			const handleScroll = () => {
-				if (isVisible.value) {
-					// 立即隐藏 Tooltip
-					hideTooltip(true);
+				if (!isVisible.value) return;
+				const wasMouseOver = isMouseOverTrigger;
+				// 立即隐藏 Tooltip
+				hideTooltip(true);
 
-					// 如果鼠标仍在触发元素上，滚动后重新显示
-					if (isMouseOverTrigger) {
-						nextTick(() => {
-							showTooltip();
-						});
-					}
+				// 如果鼠标仍在触发元素上，滚动后重新显示
+				if (wasMouseOver) {
+					nextTick(() => {
+						showTooltip();
+					});
 				}
 			};
 

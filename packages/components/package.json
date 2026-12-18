@@ -49,12 +49,12 @@
 		"vue": "^3.4.0"
 	},
 	"devDependencies": {
-		"vue": "^3.5.17",
-		"@vitejs/plugin-vue": "^6.0.7",
+		"vue": "catalog:",
+		"@vitejs/plugin-vue": "catalog:",
 		"@vue/tsconfig": "^0.7.0",
-		"sass-embedded": "^1.100.0",
-		"typescript": "~5.8.3",
-		"vite": "^8.0.16",
+		"sass-embedded": "catalog:",
+		"typescript": "catalog:",
+		"vite": "catalog:",
 		"vite-plugin-dts": "^5.0.2",
 		"vue-tsc": "^3.3.5"
 	}

@@ -27,7 +27,14 @@
 </template>
 
 <script lang="ts">
-	import { defineComponent, computed, ref, type PropType } from "vue";
+	import {
+		defineComponent,
+		computed,
+		ref,
+		onMounted,
+		onBeforeUnmount,
+		type PropType
+	} from "vue";
 	import type { ToastType, ToastPosition } from "@/types";
 
 	export default defineComponent({
@@ -111,8 +118,14 @@
 				}
 			};
 
-			// 初始化计时器
-			startTimer();
+			// 初始化计时器（仅客户端）
+			onMounted(startTimer);
+
+			onBeforeUnmount(() => {
+				if (timer.value) {
+					clearTimeout(timer.value);
+				}
+			});
 
 			return {
 				visible,

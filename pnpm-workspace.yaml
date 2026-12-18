@@ -1,7 +1,17 @@
 packages:
-  - docs
-  - "packages/*"
+    - "packages/*"
+
+catalog:
+    "@vitejs/plugin-vue": ^6.0.7
+    sass-embedded: ^1.109.0
+    tsdown: ^0.23.10
+    typescript: ^5.8.3
+    vite: ^8.4.4
+    vue: ^3.5.47
 
 allowBuilds:
-  "@parcel/watcher": true
-  esbuild: true
+    "@parcel/watcher": true
+    esbuild: true
+
+overrides:
+    "@types/markdown-it": 14.1.2

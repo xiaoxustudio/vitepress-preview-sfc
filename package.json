@@ -1,6 +1,7 @@
 {
 	"name": "@vitepress-preview-sfc/root",
 	"version": "1.0.0",
+	"type": "module",
 	"description": "a plugin for vitepress to preview sfc",
 	"repository": {
 		"type": "git",
@@ -11,7 +12,7 @@
 	},
 	"homepage": "https://github.com/xiaoxustudio/vitepress-preview-sfc#readme",
 	"engines": {
-		"node": ">=16.0.0"
+		"node": ">=20.19.0"
 	},
 	"scripts": {
 		"typecheck": "pnpm --filter @vitepress-preview-sfc/components --filter @vitepress-preview-sfc/core run typecheck",
@@ -63,14 +64,15 @@
 		"jsdom": "^25.0.1",
 		"lint-staged": "^16.1.2",
 		"prettier": "^3.6.2",
-		"sass-embedded": "^1.109.0",
-		"tsdown": "^0.23.10",
+		"sass-embedded": "catalog:",
+		"tsdown": "catalog:",
 		"twoslash": "^0.3.9",
-		"typescript": "^5.8.3",
-		"vite": "^8.4.4",
+		"typescript": "catalog:",
+		"unrun": "^0.3.1",
+		"vite": "catalog:",
 		"vitepress": "^1.6.4",
 		"vitest": "^4.1.0",
-		"vue": "^3.5.47"
+		"vue": "catalog:"
 	},
 	"lint-staged": {
 		"*.{js,ts,mts,md,json,css,scss,vue}": [

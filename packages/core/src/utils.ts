@@ -14,6 +14,12 @@ import type {
 */
 
 const checksArrMap = new Map<string, RegExp[]>();
+export const escapeAttr = (s: string) =>
+	s
+		.replace(/&/g, "&amp;")
+		.replace(/</g, "&lt;")
+		.replace(/>/g, "&gt;")
+		.replace(/"/g, "&quot;");
 export const escapeHtml = (s: string) =>
 	s
 		.replace(/&/g, "&amp;")
@@ -22,6 +28,7 @@ export const escapeHtml = (s: string) =>
 		.replace(/"/g, "&quot;")
 		.replace(/{/g, "&#123;")
 		.replace(/}/g, "&#125;");
+const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const readFileCache = new Map<string, { content: string; mtime: number }>();
 const highlightCache = new Map<string, { content: string; mtime: number }>();
 
@@ -49,7 +56,9 @@ function getHighlightedCode(
 		const stat = statSync(absPath);
 		if (stat.mtimeMs === cached.mtime) return cached.content;
 	}
-	const result = md.options.highlight!(code, suffix, "");
+	const result = md.options.highlight
+		? md.options.highlight(code, suffix, "")
+		: escapeHtml(code);
 	const stat = statSync(absPath);
 	highlightCache.set(cacheKey, { content: result, mtime: stat.mtimeMs });
 	return result;
@@ -61,9 +70,10 @@ export const checksArr = (config: IConfig) => {
 		if (checksArrMap.has(alias))
 			regexs.push(...(checksArrMap.get(alias) ?? []));
 		else {
+			const escapedAlias = escapeRegExp(alias);
 			const regexGroup = [
-				new RegExp(`^<(${alias}) (.*)></${alias}>$`),
-				new RegExp(`^<(${alias}) (.*)/>$`)
+				new RegExp(`^<(${escapedAlias}) (.*)></${escapedAlias}>$`),
+				new RegExp(`^<(${escapedAlias}) (.*)/>$`)
 			];
 			regexs.push(...regexGroup);
 			checksArrMap.set(alias, [...regexGroup]);
@@ -310,16 +320,16 @@ export function transformPreview(
 
 	// console.timeEnd("transformPreview");
 	return `<${attributes.CompName} 
-	src="${firstMetaSrc}" 
-	title="${attributes.title || ""}" 
+	src="${escapeAttr(firstMetaSrc)}" 
+	title="${escapeAttr(attributes.title || "")}" 
 	:description="decodeURIComponent(\`${encodedDescription}\`)" 
 	:code="decodeURIComponent(\`${firstMetaCode}\`)" 
 	:htmlCode="decodeURIComponent(\`${firstMetaHtmlCode}\`)" 
-	extension="${firstMetaSuffixName}" 
-	file="${fileName}" 
+	extension="${escapeAttr(firstMetaSuffixName)}" 
+	file="${escapeAttr(fileName)}" 
 	:sfcs="${sfcsAttribute}"
-	markdownFile="${env.relativePath}" 
-	markdownTitle="${env.title}"
+	markdownFile="${escapeAttr(env.relativePath ?? "")}" 
+	markdownTitle="${escapeAttr(env.title ?? "")}"
 	>
 	${previewTemplate}
 	${codeViewTemplate}

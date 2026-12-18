@@ -3,7 +3,7 @@
 	"version": "2.1.0",
 	"description": "This is the core of the plugin",
 	"main": "dist/index.cjs",
-	"types": "dist/index.d.ts",
+	"types": "dist/index.d.mts",
 	"module": "dist/index.mjs",
 	"type": "module",
 	"exports": {
@@ -14,7 +14,7 @@
 			},
 			"require": {
 				"types": "./dist/index.d.cts",
-				"default": "./dist/index.js"
+				"default": "./dist/index.cjs"
 			}
 		},
 		"./types": {
@@ -57,10 +57,9 @@
 		"vue": "^3.4.0"
 	},
 	"devDependencies": {
-		"@types/markdown-it": "^14.1.2",
-		"@vitejs/plugin-vue": "^6.0.7",
-		"tsdown": "^0.22.3",
-		"typescript": "^5.8.3",
-		"vue": "^3.5.33"
+		"@vitejs/plugin-vue": "catalog:",
+		"tsdown": "catalog:",
+		"typescript": "catalog:",
+		"vue": "catalog:"
 	}
 }

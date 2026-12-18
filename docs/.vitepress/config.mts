@@ -12,8 +12,22 @@ const shikiPromise = Shiki({
 	},
 	transformers: [
 		transformerTwoslash({
-			filter(lang: string) {
-				return ["vue", "tsx"].includes(lang);
+			filter(lang: string, code: string) {
+				if (!["vue", "tsx"].includes(lang)) return false;
+				if (lang === "vue") {
+					const scripts = code.match(/<script\b[^>]*>/gi) ?? [];
+					// twoslash-vue emits JSDoc type assertions for JS SFCs, but
+					// TypeScript ignores them in the generated TSX, causing false errors.
+					if (
+						scripts.length > 0 &&
+						!scripts.some((tag) =>
+							/\blang\s*=\s*["']tsx?["']/i.test(tag)
+						)
+					) {
+						return false;
+					}
+				}
+				return true;
 			}
 		})
 	],

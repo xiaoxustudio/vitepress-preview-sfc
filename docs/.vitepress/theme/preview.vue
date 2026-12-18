@@ -49,7 +49,7 @@
 		ViewSfcTagSymbol,
 		defaultLocales
 	} from "@vitepress-preview-sfc/components";
-	import { SFCMeta, SFCPrototype } from "@vitepress-preview-sfc/core";
+	import type { SFCMeta, SFCPrototype } from "@vitepress-preview-sfc/core";
 	import toastComponent from "./toast.vue";
 	import tooltipComponent from "./tooltip.vue";
 	import {

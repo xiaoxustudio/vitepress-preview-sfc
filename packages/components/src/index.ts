@@ -4,5 +4,6 @@ import TooltipComponent from "@/components/Tooltip.vue";
 
 export * from "./config";
 export * from "./locales";
+export type * from "./types";
 export default ViewSFC;
 export { ToastComponent, TooltipComponent };

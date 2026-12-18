@@ -2,6 +2,8 @@ import { checksArr, transformPreview } from "./utils";
 import type { IConfig, MarkdownIt, Options, Renderer, Token } from "./types";
 import registerContainer from "./container";
 
+export type * from "./types";
+
 const defaultConfig: IConfig = {
 	alias: "ViewSfc",
 	codeViewUseSlot: false

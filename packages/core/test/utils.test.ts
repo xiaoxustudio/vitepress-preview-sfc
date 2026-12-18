@@ -6,6 +6,7 @@ import {
 	getComponentName,
 	getComponentRefName,
 	hasVueRefImport,
+	escapeAttr,
 	escapeHtml,
 	transformSrc
 } from "../src/utils";
@@ -48,6 +49,17 @@ describe("checksArr", () => {
 		const config: IConfig = { alias: ["ViewSfc", "PreView"] };
 		const regexs = checksArr(config);
 		expect(regexs).toHaveLength(4);
+	});
+
+	it("treats regex special characters in alias literally", () => {
+		const config: IConfig = { alias: ["View.Sfc"] };
+		const regexs = checksArr(config);
+		expect(regexs[0].test('<View.Sfc src="./a.vue"></View.Sfc>')).toBe(
+			true
+		);
+		expect(regexs[0].test('<ViewXSfc src="./a.vue"></ViewXSfc>')).toBe(
+			false
+		);
 	});
 
 	it("caches regex patterns", () => {
@@ -162,6 +174,14 @@ describe("hasVueRefImport", () => {
 
 	it("returns false for non-vue imports", () => {
 		expect(hasVueRefImport('import { ref } from "other-lib"')).toBe(false);
+	});
+});
+
+describe("escapeAttr", () => {
+	it("escapes attribute special characters without corrupting entities", () => {
+		expect(escapeAttr('a "b" <c> & d')).toBe(
+			"a &quot;b&quot; &lt;c&gt; &amp; d"
+		);
 	});
 });
 
