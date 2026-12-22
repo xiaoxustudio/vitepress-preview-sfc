@@ -69,7 +69,24 @@
 				:class="[$style.code, { [$style.open]: isCodeActive }]"
 			>
 				<template v-if="codeRendered">
-					<component :is="cachedCodeVNode" />
+					<div
+						v-if="codeSlotName"
+						:class="`language-${props.extension}`"
+						:data-ext="props.extension"
+					>
+						<slot :name="codeSlotName" />
+					</div>
+					<div
+						v-else-if="showSourceCode"
+						:class="`language-${props.extension}`"
+						:data-ext="props.extension"
+						v-html="showSourceCode"
+					></div>
+					<pre
+						v-else
+						:class="`language-${props.extension}`"
+						:data-ext="props.extension"
+					><code :class="`language-${props.extension}`">{{ props.code }}</code></pre>
 				</template>
 				<button
 					:class="$style.closeBtn"
@@ -92,13 +109,11 @@
 		computed,
 		h,
 		ref,
-		shallowRef,
 		unref,
 		nextTick,
 		onMounted,
 		onUnmounted,
-		inject,
-		type VNode
+		inject
 	} from "vue";
 	import CodeSvg from "@/assets/code.vue";
 	import CopySvg from "@/assets/copy.vue";
@@ -131,7 +146,14 @@
 
 	const showSourceCode = computed(() => props.htmlCode);
 	const codeRendered = ref(false);
-	const cachedCodeVNode = shallowRef<VNode | null>(null);
+	const codeSlotName = computed(() => {
+		const firstSlotName = props.sfcs?.[0]?.componentName;
+		if (firstSlotName && slots[`codeView${firstSlotName}`]) {
+			return `codeView${firstSlotName}`;
+		}
+		if (slots["codeView"]) return "codeView";
+		return "";
+	});
 
 	const isVisible = ref(!props.lazy);
 	const containerRef = ref<HTMLElement | null>(null);
@@ -183,31 +205,6 @@
 		unobserve?.();
 	});
 
-	function buildCodeVNode(): VNode {
-		const staticProps = {
-			class: `language-${props.extension}`,
-			["data-ext"]: props.extension
-		};
-		const firstSlotName = props.sfcs?.[0]?.componentName;
-		if (firstSlotName && slots[`codeView${firstSlotName}`]) {
-			return h("div", staticProps, slots[`codeView${firstSlotName}`]());
-		}
-		if (slots["codeView"]) {
-			return h("div", staticProps, slots["codeView"]());
-		}
-		if (showSourceCode.value) {
-			return h("div", {
-				...staticProps,
-				innerHTML: showSourceCode.value
-			});
-		}
-		return h(
-			"pre",
-			staticProps,
-			h("code", { class: `language-${props.extension}` }, props.code)
-		);
-	}
-
 	const isCodeActive = ref(false);
 
 	const onCollapse = () => {
@@ -223,7 +220,6 @@
 			emits("codeActive", false);
 		} else {
 			if (!codeRendered.value) {
-				cachedCodeVNode.value = buildCodeVNode();
 				codeRendered.value = true;
 			}
 			el.style.maxHeight = "none";

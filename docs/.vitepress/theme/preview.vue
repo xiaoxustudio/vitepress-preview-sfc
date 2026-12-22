@@ -148,6 +148,7 @@
 		justify-content: center;
 		align-items: center;
 		gap: 5px;
+		background: white;
 	}
 
 	.tabBtn {
@@ -156,6 +157,7 @@
 		box-sizing: border-box;
 		box-shadow: 0 0 10px rgb(240, 240, 240, 0.15);
 		text-align: center;
+		border: 1px solid transparent;
 
 		&:hover {
 			border: 1px solid rgb(76, 86, 97);
@@ -168,9 +170,5 @@
 
 	.tabContent div[class*="language-"] {
 		margin-top: 0;
-	}
-
-	.container:has(.tabContent > div > pre.twoslash) .tabHead {
-		background-color: white;
 	}
 </style>

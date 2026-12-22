@@ -1,4 +1,5 @@
 import { describe, it, expect } from "vitest";
+import { nextTick, ref, h } from "vue";
 import { mount } from "@vue/test-utils";
 import ViewSFC from "../src/components/ViewSFC.vue";
 
@@ -60,5 +61,31 @@ describe("ViewSFC", () => {
 		buttons.forEach((btn) => {
 			expect(btn.attributes("aria-label")).toBeTruthy();
 		});
+	});
+
+	it("keeps reactive state inside codeView slot working", async () => {
+		const count = ref(0);
+		const wrapper = mount(ViewSFC, {
+			props: { lazy: false, extension: "vue" },
+			slots: {
+				codeView: () =>
+					h(
+						"button",
+						{
+							class: "slot-counter",
+							onClick: () => {
+								count.value++;
+							}
+						},
+						`count:${count.value}`
+					)
+			}
+		});
+		expect(wrapper.find(".slot-counter").exists()).toBe(false);
+		await wrapper.findAll("button")[0].trigger("click");
+		await nextTick();
+		expect(wrapper.find(".slot-counter").text()).toBe("count:0");
+		await wrapper.find(".slot-counter").trigger("click");
+		expect(wrapper.find(".slot-counter").text()).toBe("count:1");
 	});
 });
