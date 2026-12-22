@@ -7,6 +7,7 @@ import {
 	getComponentRefName,
 	hasVueRefImport,
 	escapeAttr,
+	escapeBraces,
 	escapeHtml,
 	transformSrc
 } from "../src/utils";
@@ -181,6 +182,14 @@ describe("escapeAttr", () => {
 	it("escapes attribute special characters without corrupting entities", () => {
 		expect(escapeAttr('a "b" <c> & d')).toBe(
 			"a &quot;b&quot; &lt;c&gt; &amp; d"
+		);
+	});
+});
+
+describe("escapeBraces", () => {
+	it("escapes braces so highlighted HTML is safe in Vue templates", () => {
+		expect(escapeBraces("<span>{{ a }}</span>")).toBe(
+			"<span>&#123;&#123; a }}</span>"
 		);
 	});
 });

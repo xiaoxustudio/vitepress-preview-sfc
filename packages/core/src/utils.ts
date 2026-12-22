@@ -20,6 +20,7 @@ export const escapeAttr = (s: string) =>
 		.replace(/</g, "&lt;")
 		.replace(/>/g, "&gt;")
 		.replace(/"/g, "&quot;");
+export const escapeBraces = (s: string) => s.replace(/{/g, "&#123;");
 export const escapeHtml = (s: string) =>
 	s
 		.replace(/&/g, "&amp;")
@@ -281,7 +282,7 @@ export function transformPreview(
 			if (config.clientHighlight) {
 				text += `<template #codeView${val.componentName}><pre><code class="language-${val.suffixName}">${escapeHtml(val.code)}</code></pre></template>`;
 			} else {
-				text += `<template #codeView${val.componentName}>${val.htmlCode}</template>`;
+				text += `<template #codeView${val.componentName}>${escapeBraces(val.htmlCode)}</template>`;
 			}
 		}
 		return text;
@@ -311,7 +312,7 @@ export function transformPreview(
 				? GenerateSfcSlotCode()
 				: config.clientHighlight
 					? `<template #codeView><pre><code class="language-${firstMetaSuffixName}">${escapeHtml(firstMeta.code)}</code></pre></template>`
-					: `<template #codeView>${firstMeta.htmlCode}</template>`
+					: `<template #codeView>${escapeBraces(firstMeta.htmlCode)}</template>`
 			: "";
 
 	const sfcsAttribute = isNotEmpty
