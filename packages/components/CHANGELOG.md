@@ -1,5 +1,12 @@
 # @vitepress-preview-sfc/components
 
+## 2.1.1
+
+### Patch Changes
+
+- Fix HTML attribute and Vue template brace escaping, expose type exports, improve VitePress MarkdownIt type compatibility, fix reactive state in `codeView` slots, and speed up docs preview loading.
+- 5b89ca7: chore: lock version @shiki/markdown-it for vitepress 1.6.4
+
 ## 2.1.0
 
 ### Minor Changes
